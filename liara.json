@@ -1,0 +1,11 @@
+﻿{
+  "dotnet": {
+    "finalDllName": "Maskan.Landing.Api"
+  },
+  "app": "maskan-api",
+  "port": 80,
+  "build": {
+    "location": "germany"
+  },
+  "disks": []
+}

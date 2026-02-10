@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forms Manager - Complete API Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        .config-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .config-section input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #333;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            color: #666;
+        }
+
+        .field-item,
+        .rule-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .field-item h4,
+        .rule-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .field-item p,
+        .rule-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 4px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .inline-form {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .inline-form .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .submission-values {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .submission-value {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .submission-value strong {
+            color: #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .modal-header h2 {
+            color: #667eea;
+            margin: 0;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+        }
+
+        @media (max-width: 768px) {
+            .tabs {
+                flex-wrap: nowrap;
+            }
+
+            .tab {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .inline-form {
+                flex-direction: column;
+            }
+
+            .inline-form .form-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Forms Manager</h1>
+            <p>Complete API Interface for Form Builder System</p>
+        </div>
+
+        <div class="config-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div style="flex: 1; min-width: 300px;">
+                    <label for="apiBaseUrl"><strong>API Base URL:</strong></label>
+                    <input type="text" id="apiBaseUrl" value="http://localhost:5000/api/v1/forms" placeholder="Enter API base URL">
+                </div>
+                <div style="display: flex; gap: 10px; align-items: flex-end;">
+                    <div id="loginStatus" style="display: none;">
+                        <span id="userInfo" style="color: #28a745; font-weight: 600;"></span>
+                        <button class="btn btn-danger" onclick="logout()" style="margin-left: 10px;">Logout</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="showLoginModal()" id="loginButton">Login</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('forms')">Forms Management</button>
+            <button class="tab" onclick="switchTab('filter-forms')">Filter Forms</button>
+            <button class="tab" onclick="switchTab('create-form')">Create Form</button>
+            <button class="tab" onclick="switchTab('submit-form')">Submit Form</button>
+            <button class="tab" onclick="switchTab('submissions')">Submissions</button>
+            <button class="tab" onclick="switchTab('fields')">Fields & Rules</button>
+        </div>
+
+        <!-- Forms Management Tab -->
+        <div id="forms" class="tab-content active">
+            <h2 class="section-title">All Forms</h2>
+            <div class="inline-form">
+                <div class="form-group">
+                    <label>Skip:</label>
+                    <input type="number" id="formsSkip" value="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Take:</label>
+                    <input type="number" id="formsTake" value="10" min="1">
+                </div>
+                <button class="btn btn-primary" onclick="loadForms()">Load Forms</button>
+            </div>
+            <div id="formsList"></div>
+        </div>
+
+        <!-- Create Form Tab -->
+        <div id="create-form" class="tab-content">
+            <h2 class="section-title">Create New Form</h2>
+            <div id="createFormAlert"></div>
+            <form id="createFormForm">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="formTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="formDescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="formCategory" required>
+                        <option value="1">General</option>
+                        <option value="2">Administrative</option>
+                        <option value="3">ProductIdentification</option>
+                        <option value="4">Recruitment</option>
+                        <option value="5">Research</option>
+                    </select>
+                </div>
+                <div id="formFieldsContainer">
+                    <h3 style="margin: 20px 0 10px 0;">Fields</h3>
+                    <button type="button" class="btn btn-secondary" onclick="addFormField()">+ Add Field</button>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 20px;">Create Form</button>
+            </form>
+        </div>
+
+        <!-- Submit Form Tab -->
+        <div id="submit-form" class="tab-content">
+            <h2 class="section-title">Submit a Form</h2>
+            <div id="submitFormAlert"></div>
+            <div class="form-group">
+                <label>Select Form *</label>
+                <select id="submitFormId" required onchange="loadFormForSubmission()">
+                    <option value="">-- Select a form --</option>
+                </select>
+            </div>
+            <div id="submitFormContainer"></div>
+        </div>
+
+        <!-- Submissions Tab -->
+        <div id="submissions" class="tab-content">
+            <h2 class="section-title">Form Submissions</h2>
+            <div class="form-group">
+                <label>Select Form</label>
+                <select id="submissionsFormId" onchange="loadSubmissions()">
+                    <option value="">-- Select a form --</option>
+                </select>
+            </div>
+            <div class="inline-form" style="margin-top: 15px;">
+                <div class="form-group">
+                    <label>Skip:</label>
+                    <input type="number" id="submissionsSkip" value="0" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Take:</label>
+                    <input type="number" id="submissionsTake" value="10" min="1">
+                </div>
+                <button class="btn btn-primary" onclick="loadSubmissions()">Load Submissions</button>
+            </div>
+            <div id="submissionsList"></div>
+        </div>
+
+        <!-- Filter Forms Tab -->
+        <div id="filter-forms" class="tab-content">
+            <h2 class="section-title">Filter Forms</h2>
+            <div id="filterFormAlert"></div>
+            
+            <div class="card">
+                <div class="card-header">Search & Filter Options</div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Full Text Search</label>
+                        <input type="text" id="filterFullTextSearch" placeholder="Search in forms, fields, validation rules, and values...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Date Range</label>
+                        <div class="inline-form">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" id="filterStartDate">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" id="filterEndDate">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-header">
+                    <span>Field Filters</span>
+                    <button class="btn btn-secondary" onclick="addFieldFilter()">+ Add Field Filter</button>
+                </div>
+                <div class="card-body">
+                    <div id="fieldFiltersContainer">
+                        <p style="color: #666; margin-bottom: 10px;">Add field filters to search by specific form field values. Each filter searches in submission values.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-header">Pagination & Sorting</div>
+                <div class="card-body">
+                    <div class="inline-form">
+                        <div class="form-group">
+                            <label>Skip</label>
+                            <input type="number" id="filterSkip" value="0" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Take</label>
+                            <input type="number" id="filterTake" value="10" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Order By</label>
+                            <select id="filterOrderBy">
+                                <option value="">Default (CreateDate)</option>
+                                <option value="Title">Title</option>
+                                <option value="CreateDate">Create Date</option>
+                                <option value="ModifyDate">Modify Date</option>
+                                <option value="Category">Category</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Order Direction</label>
+                            <select id="filterOrderByDescending">
+                                <option value="true">Descending</option>
+                                <option value="false">Ascending</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="filterForms()">Apply Filters</button>
+                <button class="btn btn-secondary" onclick="resetFilters()">Reset Filters</button>
+            </div>
+
+            <div id="filteredFormsList" style="margin-top: 30px;"></div>
+        </div>
+
+        <!-- Fields & Rules Tab -->
+        <div id="fields" class="tab-content">
+            <h2 class="section-title">Manage Fields & Validation Rules</h2>
+            <div class="form-group">
+                <label>Select Form</label>
+                <select id="fieldsFormId" onchange="loadFormFields()">
+                    <option value="">-- Select a form --</option>
+                </select>
+            </div>
+            <div id="fieldsList"></div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="close" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <div id="loginAlert"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username *</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeLoginModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Field Modal -->
+    <div id="editFieldModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2 id="editFieldModalTitle">Edit Field</h2>
+                <button class="close" onclick="closeEditFieldModal()">&times;</button>
+            </div>
+            <div id="editFieldAlert"></div>
+            <form id="editFieldForm">
+                <input type="hidden" id="editFieldId">
+                <div class="form-group">
+                    <label>Label *</label>
+                    <input type="text" id="editFieldLabel" required>
+                </div>
+                <div class="form-group">
+                    <label>Field Name *</label>
+                    <input type="text" id="editFieldName" required>
+                </div>
+                <div class="form-group">
+                    <label>Field Type *</label>
+                    <select id="editFieldType" required>
+                        <option value="1">Text</option>
+                        <option value="2">Number</option>
+                        <option value="3">TextArea</option>
+                        <option value="4">Select</option>
+                        <option value="5">Radio</option>
+                        <option value="6">Checkbox</option>
+                        <option value="7">File</option>
+                        <option value="8">Date</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="editFieldRequired"> Required
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Order</label>
+                    <input type="number" id="editFieldOrder" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Options JSON (for Select/Radio - e.g., ["Option1","Option2"])</label>
+                    <input type="text" id="editFieldOptions" placeholder='["Option1", "Option2"]'>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditFieldModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Validation Rule Modal -->
+    <div id="editRuleModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 id="editRuleModalTitle">Edit Validation Rule</h2>
+                <button class="close" onclick="closeEditRuleModal()">&times;</button>
+            </div>
+            <div id="editRuleAlert"></div>
+            <form id="editRuleForm">
+                <input type="hidden" id="editRuleId">
+                <input type="hidden" id="editRuleFieldId">
+                <div class="form-group">
+                    <label>Rule Type *</label>
+                    <select id="editRuleType" required>
+                        <option value="1">MinLength</option>
+                        <option value="2">MaxLength</option>
+                        <option value="3">RegexPattern</option>
+                        <option value="4">MinValue</option>
+                        <option value="5">MaxValue</option>
+                        <option value="6">AllowedExtensions</option>
+                        <option value="7">MaxFileSizeMb</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Value</label>
+                    <input type="text" id="editRuleValue" placeholder="Rule value">
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditRuleModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = () => document.getElementById('apiBaseUrl').value || 'http://localhost:5000/api/v1/forms';
+        const USER_API_BASE = () => {
+            const formsBase = API_BASE();
+            return formsBase.replace('/api/v1/forms', '/api/v1/users');
+        };
+        const ATTACHMENT_API_BASE = () => {
+            const formsBase = API_BASE();
+            return formsBase.replace('/api/v1/forms', '/api/v1/Attachment');
+        };
+        
+        let fieldCounter = 0;
+        let ruleCounter = 0;
+        let fieldFilterCounter = 0;
+        let currentFormData = null; // Store current form data for editing
+        
+        const TOKEN_KEY = 'forms_manager_access_token';
+        const USER_KEY = 'forms_manager_user';
+        
+        function getToken() {
+            return localStorage.getItem(TOKEN_KEY);
+        }
+        
+        function setToken(token) {
+            localStorage.setItem(TOKEN_KEY, token);
+        }
+        
+        function clearToken() {
+            localStorage.removeItem(TOKEN_KEY);
+            localStorage.removeItem(USER_KEY);
+        }
+        
+        function getUser() {
+            const userStr = localStorage.getItem(USER_KEY);
+            return userStr ? JSON.parse(userStr) : null;
+        }
+        
+        function setUser(user) {
+            localStorage.setItem(USER_KEY, JSON.stringify(user));
+        }
+        
+        function updateLoginStatus() {
+            const user = getUser();
+            const token = getToken();
+            const loginStatus = document.getElementById('loginStatus');
+            const loginButton = document.getElementById('loginButton');
+            const userInfo = document.getElementById('userInfo');
+            
+            if (token && user) {
+                loginStatus.style.display = 'block';
+                loginButton.style.display = 'none';
+                userInfo.textContent = `Logged in as: ${user.name} ${user.lastName} (${user.username})`;
+            } else {
+                loginStatus.style.display = 'none';
+                loginButton.style.display = 'inline-block';
+            }
+        }
+        
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'block';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+        
+        async function login(username, password) {
+            console.log('🔐 login() called');
+            const loginUrl = `${USER_API_BASE()}/login`;
+            
+            try {
+                const response = await fetch(loginUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password
+                    })
+                });
+                
+                const responseText = await response.text();
+                console.log('Login Response Status:', response.status);
+                console.log('Login Raw Response:', responseText);
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                } catch (parseError) {
+                    console.error('Login JSON Parse Error:', parseError);
+                    return { success: false, error: 'Failed to parse login response' };
+                }
+                
+                console.log('Login Parsed Response:', data);
+                
+                if (data.success && data.accessToken) {
+                    setToken(data.accessToken);
+                    setUser(data.user);
+                    updateLoginStatus();
+                    closeLoginModal();
+                    showAlert('loginAlert', 'Login successful!', 'success');
+                    return { success: true, data: data };
+                } else {
+                    const errorMsg = data.message || data.Message || 'Login failed';
+                    return { success: false, error: errorMsg };
+                }
+            } catch (error) {
+                console.error('Login Exception:', error);
+                return { success: false, error: error.message };
+            }
+        }
+        
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                clearToken();
+                updateLoginStatus();
+                showAlert('loginAlert', 'Logged out successfully', 'success');
+            }
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const container = document.getElementById('loginAlert');
+            container.innerHTML = '<div class="alert alert-info">Logging in...</div>';
+            
+            const result = await login(username, password);
+            
+            if (result.success) {
+                container.innerHTML = '<div class="alert alert-success">Login successful!</div>';
+                setTimeout(() => {
+                    closeLoginModal();
+                }, 1000);
+            } else {
+                container.innerHTML = `<div class="alert alert-error">Login failed: ${result.error}</div>`;
+            }
+        });
+
+        // Tab switching
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            // Load data when switching to certain tabs
+            if (tabName === 'forms') {
+                loadForms();
+            } else if (tabName === 'submit-form' || tabName === 'submissions' || tabName === 'fields') {
+                loadFormOptions();
+            } else if (tabName === 'filter-forms') {
+                resetFilters();
+            }
+        }
+
+        // Show alert
+        function showAlert(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+
+        // Upload file to attachment API
+        async function uploadFile(file) {
+            console.log('📤 uploadFile() called');
+            console.log('File:', file.name, 'Size:', file.size, 'Type:', file.type);
+            
+            const uploadUrl = `${ATTACHMENT_API_BASE()}/upload?attachmentType=3`;
+            const formData = new FormData();
+            formData.append('FileData', file); // Match AttachmentDto property name
+            
+            const token = getToken();
+            
+            try {
+                console.log('Uploading to:', uploadUrl);
+                const options = {
+                    method: 'POST',
+                    body: formData
+                };
+                
+                // Add authorization header if token exists
+                if (token) {
+                    options.headers = {
+                        'Authorization': `Bearer ${token}`
+                    };
+                }
+                
+                const response = await fetch(uploadUrl, options);
+                
+                console.log('Upload Response Status:', response.status);
+                const responseText = await response.text();
+                console.log('Upload Raw Response:', responseText);
+                
+                if (response.status === 401) {
+                    console.error('❌ Unauthorized - Token may be expired or invalid');
+                    clearToken();
+                    updateLoginStatus();
+                    return { 
+                        success: false, 
+                        error: 'Unauthorized. Please login again.',
+                        unauthorized: true
+                    };
+                }
+                
+                let data;
+                try {
+                    data = JSON.parse(responseText);
+                    console.log('Upload Parsed Response:', data);
+                } catch (parseError) {
+                    console.error('Upload JSON Parse Error:', parseError);
+                    return { success: false, error: 'Failed to parse upload response' };
+                }
+                
+                const success = data.success !== undefined ? data.success : (data.Success !== undefined ? data.Success : response.ok);
+                const fileName = data.object?.fileName || data.Object?.fileName;
+                
+                console.log('Upload Success:', success);
+                console.log('Upload FileName:', fileName);
+                
+                if (success && fileName) {
+                    return { success: true, fileName: fileName };
+                } else {
+                    const errorMsg = data.message || data.Message || data.exMessage || data.ExMessage || 'Upload failed';
+                    console.error('Upload Error:', errorMsg);
+                    return { success: false, error: errorMsg };
+                }
+            } catch (error) {
+                console.error('Upload Exception:', error);
+                return { success: false, error: error.message };
+            }
+        }
+
+        // API call helper
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            const url = `${API_BASE()}${endpoint}`;
+            const token = getToken();
+            
+            console.log('========================================');
+            console.log('🔵 API CALL REQUEST');
+            console.log('========================================');
+            console.log('Method:', method);
+            console.log('URL:', url);
+            console.log('Body:', body);
+            console.log('Has Token:', !!token);
+            
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (token) {
+                    options.headers['Authorization'] = `Bearer ${token}`;
+                    console.log('Authorization header added');
+                }
+                
+                if (body) {
+                    options.body = JSON.stringify(body);
+                    console.log('Request Body (stringified):', options.body);
+                }
+                
+                console.log('Request Options:', options);
+                const response = await fetch(url, options);
+                console.log('Response Status:', response.status);
+                console.log('Response OK:', response.ok);
+                console.log('Response Headers:', Object.fromEntries(response.headers.entries()));
+                
+                if (response.status === 401) {
+                    console.error('❌ Unauthorized - Token may be expired or invalid');
+                    clearToken();
+                    updateLoginStatus();
+                    return { 
+                        success: false, 
+                        error: 'Unauthorized. Please login again.',
+                        unauthorized: true
+                    };
+                }
+                
+                let data;
+                const responseText = await response.text();
+                console.log('Raw Response Text:', responseText);
+                
+                try {
+                    data = JSON.parse(responseText);
+                    console.log('Parsed Response Data:', data);
+                    console.log('Response Data Type:', typeof data);
+                    console.log('Response Data Keys:', Object.keys(data || {}));
+                    console.log('Success Property (capital):', data?.Success);
+                    console.log('Success Property (lowercase):', data?.success);
+                    console.log('Success Type:', typeof data?.Success, typeof data?.success);
+                    console.log('Object Property (capital):', data?.Object);
+                    console.log('Object Property (lowercase):', data?.object);
+                    console.log('List Property (capital):', data?.List);
+                    console.log('List Property (lowercase):', data?.list);
+                    console.log('Message Property (capital):', data?.Message);
+                    console.log('Message Property (lowercase):', data?.message);
+                    console.log('ExMessage Property (capital):', data?.ExMessage);
+                    console.log('ExMessage Property (lowercase):', data?.exMessage);
+                } catch (parseError) {
+                    console.error('❌ JSON Parse Error:', parseError);
+                    console.error('Failed to parse response text:', responseText);
+                    return { 
+                        success: false, 
+                        error: 'Failed to parse JSON response',
+                        rawResponse: responseText,
+                        parseError: parseError.message
+                    };
+                }
+                
+                // API returns lowercase: success, object, list (not capitalized)
+                const result = { 
+                    success: data.success !== undefined ? data.success : (data.Success !== undefined ? data.Success : response.ok), 
+                    data: data, 
+                    status: response.status,
+                    object: data.object !== undefined ? data.object : data.Object,
+                    list: (data.list || data.List || [])
+                };
+                
+                console.log('Processed Result:', result);
+                console.log('Result Success:', result.success);
+                console.log('Result Object:', result.object);
+                console.log('Result List:', result.list);
+                console.log('Result List Length:', result.list?.length);
+                console.log('========================================');
+                
+                if (result.unauthorized) {
+                    alert('Session expired. Please login again.');
+                    showLoginModal();
+                }
+                
+                return result;
+            } catch (error) {
+                console.error('❌ API CALL ERROR');
+                console.error('Error:', error);
+                console.error('Error Message:', error.message);
+                console.error('Error Stack:', error.stack);
+                console.log('========================================');
+                return { success: false, error: error.message, errorDetails: error };
+            }
+        }
+
+        // Load all forms
+        async function loadForms() {
+            console.log('📋 loadForms() called');
+            const skip = document.getElementById('formsSkip').value || 0;
+            const take = document.getElementById('formsTake').value || 10;
+            console.log('Skip:', skip, 'Take:', take);
+            
+            const container = document.getElementById('formsList');
+            container.innerHTML = '<div class="loading">Loading forms...</div>';
+
+            const result = await apiCall(`/?skip=${skip}&take=${take}`);
+            console.log('loadForms - API Result:', result);
+            console.log('loadForms - Result Success:', result.success);
+            console.log('loadForms - Result List:', result.list);
+            console.log('loadForms - Result Data:', result.data);
+            
+            if (result.success) {
+                const forms = result.list || [];
+                console.log('Forms Array:', forms);
+                console.log('Forms Length:', forms.length);
+                console.log('First Form (if any):', forms[0]);
+                
+                if (forms.length === 0) {
+                    console.log('No forms found');
+                    container.innerHTML = '<div class="empty-state">No forms found</div>';
+                    return;
+                }
+                
+                console.log('Rendering', forms.length, 'forms');
+                container.innerHTML = forms.map(form => {
+                    console.log('Rendering form:', form);
+                    return `
+                    <div class="card">
+                        <div class="card-header">
+                            <span>${form.title}</span>
+                            <div>
+                                <button class="btn btn-warning" onclick="editForm('${form.id}')">Edit</button>
+                                <button class="btn btn-danger" onclick="deleteForm('${form.id}')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>ID:</strong> ${form.id}</p>
+                            <p><strong>Description:</strong> ${form.description || 'N/A'}</p>
+                            <p><strong>Category:</strong> ${getCategoryName(form.category)}</p>
+                            <p><strong>Fields:</strong> ${form.fields?.length || 0}</p>
+                            <p><strong>Created:</strong> ${new Date(form.createDate).toLocaleString()}</p>
+                            <button class="btn btn-primary" onclick="viewForm('${form.id}')">View Details</button>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+                console.log('Forms rendered successfully');
+            } else {
+                console.error('loadForms - Error:', result.error);
+                console.error('loadForms - Error Data:', result.data);
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('Error Message:', errorMsg);
+                container.innerHTML = `<div class="alert alert-error">Error: ${errorMsg}</div>`;
+            }
+        }
+
+        // Get form details
+        async function viewForm(id) {
+            console.log('👁️ viewForm() called with ID:', id);
+            const result = await apiCall(`/${id}`);
+            console.log('viewForm - API Result:', result);
+            console.log('viewForm - Result Success:', result.success);
+            console.log('viewForm - Result Object:', result.object);
+            
+            if (result.success && result.object) {
+                const form = result.object;
+                console.log('Form Object:', form);
+                console.log('Form Title:', form.title);
+                console.log('Form Fields:', form.fields);
+                alert(`Form Details:\n\nTitle: ${form.title}\nDescription: ${form.description || 'N/A'}\nCategory: ${getCategoryName(form.category)}\nFields: ${form.fields?.length || 0}\n\nCheck console for full details.`);
+                console.log('Form Details:', form);
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('viewForm - Error:', errorMsg);
+                alert('Error loading form: ' + errorMsg);
+            }
+        }
+
+        // Delete form
+        async function deleteForm(id) {
+            console.log('🗑️ deleteForm() called with ID:', id);
+            if (!confirm('Are you sure you want to delete this form?')) return;
+            const result = await apiCall(`/${id}`, 'DELETE');
+            console.log('deleteForm - API Result:', result);
+            if (result.success) {
+                console.log('Form deleted successfully');
+                showAlert('formsList', result.data?.message || result.data?.Message || 'Form deleted successfully', 'success');
+                loadForms();
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('deleteForm - Error:', errorMsg);
+                showAlert('formsList', 'Error: ' + errorMsg, 'error');
+            }
+        }
+
+        // Edit form
+        async function editForm(id) {
+            console.log('✏️ editForm() called with ID:', id);
+            const result = await apiCall(`/${id}`);
+            console.log('editForm - API Result:', result);
+            if (result.success && result.object) {
+                const form = result.object;
+                console.log('Edit Form Object:', form);
+                document.getElementById('formTitle').value = form.title;
+                document.getElementById('formDescription').value = form.description || '';
+                document.getElementById('formCategory').value = form.category;
+                // Switch to create tab and populate (you might want to create a separate edit form)
+                switchTab('create-form');
+                alert('Form loaded. Note: This is a simplified edit. For full editing, implement update form UI.');
+            } else {
+                console.error('editForm - Failed to load form');
+            }
+        }
+
+        // Create form
+        document.getElementById('createFormForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fields = [];
+            const fieldContainers = document.querySelectorAll('.field-container');
+            
+            fieldContainers.forEach(container => {
+                const field = {
+                    label: container.querySelector('.field-label').value,
+                    fieldName: container.querySelector('.field-name').value,
+                    fieldType: parseInt(container.querySelector('.field-type').value),
+                    isRequired: container.querySelector('.field-required').checked,
+                    order: parseInt(container.querySelector('.field-order').value) || 0,
+                    optionsJson: container.querySelector('.field-options').value || null,
+                    validationRules: []
+                };
+
+                // Get validation rules for this field
+                const ruleContainers = container.querySelectorAll('.rule-container');
+                ruleContainers.forEach(ruleContainer => {
+                    field.validationRules.push({
+                        ruleType: parseInt(ruleContainer.querySelector('.rule-type').value),
+                        value: ruleContainer.querySelector('.rule-value').value || null
+                    });
+                });
+
+                fields.push(field);
+            });
+
+            const formData = {
+                title: document.getElementById('formTitle').value,
+                description: document.getElementById('formDescription').value || null,
+                category: parseInt(document.getElementById('formCategory').value),
+                fields: fields
+            };
+
+            console.log('📝 Creating form with data:', formData);
+            const result = await apiCall('/', 'POST', formData);
+            console.log('createForm - API Result:', result);
+            if (result.success) {
+                console.log('Form created successfully');
+                showAlert('createFormAlert', result.data?.message || result.data?.Message || 'Form created successfully!', 'success');
+                document.getElementById('createFormForm').reset();
+                document.getElementById('formFieldsContainer').innerHTML = '<h3 style="margin: 20px 0 10px 0;">Fields</h3><button type="button" class="btn btn-secondary" onclick="addFormField()">+ Add Field</button>';
+                fieldCounter = 0;
+                loadForms();
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('createForm - Error:', errorMsg);
+                showAlert('createFormAlert', 'Error: ' + errorMsg, 'error');
+            }
+        });
+
+        // Add form field
+        function addFormField() {
+            fieldCounter++;
+            const container = document.createElement('div');
+            container.className = 'field-container';
+            container.style.border = '2px solid #e9ecef';
+            container.style.borderRadius = '8px';
+            container.style.padding = '15px';
+            container.style.marginBottom = '15px';
+            container.style.background = '#f8f9fa';
+            container.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h4>Field ${fieldCounter}</h4>
+                    <button type="button" class="btn btn-danger" onclick="this.closest('.field-container').remove()">Remove</button>
+                </div>
+                <div class="form-group">
+                    <label>Label *</label>
+                    <input type="text" class="field-label" required>
+                </div>
+                <div class="form-group">
+                    <label>Field Name *</label>
+                    <input type="text" class="field-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Field Type *</label>
+                    <select class="field-type" required>
+                        <option value="1">Text</option>
+                        <option value="2">Number</option>
+                        <option value="3">TextArea</option>
+                        <option value="4">Select</option>
+                        <option value="5">Radio</option>
+                        <option value="6">Checkbox</option>
+                        <option value="7">File</option>
+                        <option value="8">Date</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" class="field-required"> Required
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Order</label>
+                    <input type="number" class="field-order" value="${fieldCounter}" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Options JSON (for Select/Radio - e.g., ["Option1","Option2"])</label>
+                    <input type="text" class="field-options" placeholder='["Option1", "Option2"]'>
+                </div>
+                <div class="validation-rules-container" style="margin-top: 15px;">
+                    <h5>Validation Rules</h5>
+                    <button type="button" class="btn btn-secondary" onclick="addValidationRule(this)">+ Add Rule</button>
+                </div>
+            `;
+            document.getElementById('formFieldsContainer').appendChild(container);
+        }
+
+        // Add validation rule
+        function addValidationRule(button) {
+            ruleCounter++;
+            const container = document.createElement('div');
+            container.className = 'rule-container';
+            container.style.border = '1px solid #ddd';
+            container.style.borderRadius = '6px';
+            container.style.padding = '10px';
+            container.style.marginTop = '10px';
+            container.style.background = 'white';
+            container.innerHTML = `
+                <div style="display: flex; gap: 10px; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Rule Type</label>
+                        <select class="rule-type">
+                            <option value="1">MinLength</option>
+                            <option value="2">MaxLength</option>
+                            <option value="3">RegexPattern</option>
+                            <option value="4">MinValue</option>
+                            <option value="5">MaxValue</option>
+                            <option value="6">AllowedExtensions</option>
+                            <option value="7">MaxFileSizeMb</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Value</label>
+                        <input type="text" class="rule-value" placeholder="Rule value">
+                    </div>
+                    <button type="button" class="btn btn-danger" onclick="this.closest('.rule-container').remove()">Remove</button>
+                </div>
+            `;
+            button.parentElement.appendChild(container);
+        }
+
+        // Load form options for dropdowns
+        async function loadFormOptions() {
+            console.log('📋 loadFormOptions() called');
+            const result = await apiCall('/?skip=0&take=100');
+            console.log('loadFormOptions - API Result:', result);
+            if (result.success) {
+                const forms = result.list || [];
+                console.log('Forms for dropdowns:', forms);
+                const selects = ['submitFormId', 'submissionsFormId', 'fieldsFormId'];
+                selects.forEach(selectId => {
+                    const select = document.getElementById(selectId);
+                    if (!select) {
+                        console.warn('Select element not found:', selectId);
+                        return;
+                    }
+                    const currentValue = select.value;
+                    select.innerHTML = '<option value="">-- Select a form --</option>' +
+                        forms.map(f => `<option value="${f.id}">${f.title}</option>`).join('');
+                    if (currentValue) select.value = currentValue;
+                    console.log('Populated select:', selectId, 'with', forms.length, 'forms');
+                });
+            } else {
+                console.error('loadFormOptions - Failed to load forms');
+            }
+        }
+
+        // Load form for submission
+        async function loadFormForSubmission() {
+            console.log('📝 loadFormForSubmission() called');
+            const formId = document.getElementById('submitFormId').value;
+            console.log('Form ID for submission:', formId);
+            if (!formId) {
+                document.getElementById('submitFormContainer').innerHTML = '';
+                return;
+            }
+
+            const result = await apiCall(`/${formId}`);
+            console.log('loadFormForSubmission - API Result:', result);
+            if (result.success && result.object) {
+                const form = result.object;
+                console.log('Form for submission:', form);
+                console.log('Form Fields:', form.fields);
+                let html = `<form id="submitFormForm"><h3>${form.title}</h3>`;
+                if (form.description) html += `<p>${form.description}</p>`;
+                
+                form.fields?.forEach(field => {
+                    html += `<div class="form-group">`;
+                    html += `<label>${field.label}${field.isRequired ? ' *' : ''}</label>`;
+                    
+                    switch (field.fieldType) {
+                        case 1: // Text
+                            html += `<input type="text" class="submit-field" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''}>`;
+                            break;
+                        case 2: // Number
+                            html += `<input type="number" class="submit-field" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''}>`;
+                            break;
+                        case 3: // TextArea
+                            html += `<textarea class="submit-field" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''}></textarea>`;
+                            break;
+                        case 4: // Select
+                            const options = field.optionsJson ? JSON.parse(field.optionsJson) : [];
+                            html += `<select class="submit-field" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''}>`;
+                            html += '<option value="">-- Select --</option>';
+                            options.forEach(opt => {
+                                html += `<option value="${opt}">${opt}</option>`;
+                            });
+                            html += `</select>`;
+                            break;
+                        case 5: // Radio
+                            const radioOptions = field.optionsJson ? JSON.parse(field.optionsJson) : [];
+                            radioOptions.forEach(opt => {
+                                html += `<label><input type="radio" name="${field.fieldName}" class="submit-field" data-field="${field.fieldName}" value="${opt}" ${field.isRequired ? 'required' : ''}> ${opt}</label><br>`;
+                            });
+                            break;
+                        case 6: // Checkbox
+                            html += `<label><input type="checkbox" class="submit-field" data-field="${field.fieldName}"> ${field.label}</label>`;
+                            break;
+                        case 7: // File
+                            html += `<input type="file" class="submit-field-file" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''} accept="*/*">`;
+                            html += `<div class="file-upload-status" data-field="${field.fieldName}" style="margin-top: 5px; font-size: 0.9em;"></div>`;
+                            html += `<input type="hidden" class="submit-field-filename" data-field="${field.fieldName}">`;
+                            break;
+                        case 8: // Date
+                            html += `<input type="date" class="submit-field" data-field="${field.fieldName}" ${field.isRequired ? 'required' : ''}>`;
+                            break;
+                    }
+                    html += `</div>`;
+                });
+
+                html += `<button type="submit" class="btn btn-success">Submit Form</button></form>`;
+                document.getElementById('submitFormContainer').innerHTML = html;
+
+                // Add file upload handlers
+                document.querySelectorAll('.submit-field-file').forEach(fileInput => {
+                    fileInput.addEventListener('change', async function() {
+                        const fieldName = this.dataset.field;
+                        const statusDiv = document.querySelector(`.file-upload-status[data-field="${fieldName}"]`);
+                        const filenameInput = document.querySelector(`.submit-field-filename[data-field="${fieldName}"]`);
+                        
+                        if (this.files && this.files.length > 0) {
+                            const file = this.files[0];
+                            statusDiv.innerHTML = `<span style="color: #666;">Uploading ${file.name}...</span>`;
+                            
+                            try {
+                                const uploadResult = await uploadFile(file);
+                                if (uploadResult.success && uploadResult.fileName) {
+                                    filenameInput.value = uploadResult.fileName;
+                                    statusDiv.innerHTML = `<span style="color: #28a745;">✓ Uploaded: ${file.name}</span>`;
+                                } else {
+                                    statusDiv.innerHTML = `<span style="color: #dc3545;">✗ Upload failed: ${uploadResult.error || 'Unknown error'}</span>`;
+                                    filenameInput.value = '';
+                                }
+                            } catch (error) {
+                                statusDiv.innerHTML = `<span style="color: #dc3545;">✗ Upload error: ${error.message}</span>`;
+                                filenameInput.value = '';
+                            }
+                        } else {
+                            statusDiv.innerHTML = '';
+                            filenameInput.value = '';
+                        }
+                    });
+                });
+
+                document.getElementById('submitFormForm').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const values = [];
+                    const files = [];
+                    
+                    // Check if required files are uploaded
+                    let hasRequiredFileError = false;
+                    form.fields?.forEach(field => {
+                        if (field.fieldType === 7 && field.isRequired) { // File field and required
+                            const filenameInput = document.querySelector(`.submit-field-filename[data-field="${field.fieldName}"]`);
+                            if (!filenameInput || !filenameInput.value) {
+                                const statusDiv = document.querySelector(`.file-upload-status[data-field="${field.fieldName}"]`);
+                                if (statusDiv) {
+                                    statusDiv.innerHTML = `<span style="color: #dc3545;">✗ This file is required</span>`;
+                                }
+                                hasRequiredFileError = true;
+                            }
+                        }
+                    });
+                    
+                    if (hasRequiredFileError) {
+                        showAlert('submitFormAlert', 'Please upload all required files before submitting.', 'error');
+                        return;
+                    }
+
+                    document.querySelectorAll('.submit-field').forEach(input => {
+                        if (input.type === 'checkbox') {
+                            if (input.checked) {
+                                values.push({ fieldName: input.dataset.field, value: 'true' });
+                            }
+                        } else if (input.type === 'radio') {
+                            if (input.checked) {
+                                values.push({ fieldName: input.dataset.field, value: input.value });
+                            }
+                        } else if (input.value) {
+                            values.push({ fieldName: input.dataset.field, value: input.value });
+                        }
+                    });
+
+                    document.querySelectorAll('.submit-field-filename').forEach(input => {
+                        if (input.value) {
+                            files.push({ fieldName: input.dataset.field, fileName: input.value });
+                        }
+                    });
+
+                    const submitData = {
+                        values: values,
+                        files: files.length > 0 ? files : null
+                    };
+
+                    console.log('Submitting form data:', submitData);
+                    const submitResult = await apiCall(`/${formId}/submit`, 'POST', submitData);
+                    console.log('submitForm - API Result:', submitResult);
+                    if (submitResult.success) {
+                        console.log('Form submitted successfully');
+                        showAlert('submitFormAlert', submitResult.data?.message || submitResult.data?.Message || 'Form submitted successfully!', 'success');
+                        document.getElementById('submitFormForm').reset();
+                    } else {
+                        const errorMsg = submitResult.data?.message || submitResult.data?.Message || submitResult.data?.exMessage || submitResult.data?.ExMessage || submitResult.error || 'Unknown error';
+                        console.error('submitForm - Error:', errorMsg);
+                        showAlert('submitFormAlert', 'Error: ' + errorMsg, 'error');
+                    }
+                });
+            } else {
+                console.error('loadFormForSubmission - Failed to load form');
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                document.getElementById('submitFormContainer').innerHTML = `<div class="alert alert-error">Error loading form: ${errorMsg}</div>`;
+            }
+        }
+
+        // Load submissions
+        async function loadSubmissions() {
+            console.log('📋 loadSubmissions() called');
+            const formId = document.getElementById('submissionsFormId').value;
+            console.log('Form ID for submissions:', formId);
+            if (!formId) {
+                document.getElementById('submissionsList').innerHTML = '<div class="alert alert-info">Please select a form</div>';
+                return;
+            }
+
+            const skip = document.getElementById('submissionsSkip').value || 0;
+            const take = document.getElementById('submissionsTake').value || 10;
+            console.log('Skip:', skip, 'Take:', take);
+            const container = document.getElementById('submissionsList');
+            container.innerHTML = '<div class="loading">Loading submissions...</div>';
+
+            const result = await apiCall(`/${formId}/submissions?skip=${skip}&take=${take}`);
+            console.log('loadSubmissions - API Result:', result);
+            if (result.success) {
+                const submissions = result.list || [];
+                console.log('Submissions Array:', submissions);
+                console.log('Submissions Length:', submissions.length);
+                if (submissions.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No submissions found</div>';
+                    return;
+                }
+                container.innerHTML = submissions.map(sub => `
+                    <div class="card">
+                        <div class="card-header">
+                            <span>Submission ${sub.id.substring(0, 8)}...</span>
+                            <div>
+                                <button class="btn btn-warning" onclick="editSubmission('${sub.id}')">Edit</button>
+                                <button class="btn btn-danger" onclick="deleteSubmission('${sub.id}')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Submitted:</strong> ${new Date(sub.submittedAt).toLocaleString()}</p>
+                            <p><strong>Created:</strong> ${new Date(sub.createDate).toLocaleString()}</p>
+                            <div class="submission-values">
+                                ${sub.values?.map(v => `
+                                    <div class="submission-value">
+                                        <strong>${v.fieldName}:</strong> ${v.value || 'N/A'}
+                                    </div>
+                                `).join('') || ''}
+                            </div>
+                            <button class="btn btn-primary" onclick="viewSubmission('${sub.id}')">View Details</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('loadSubmissions - Error:', errorMsg);
+                container.innerHTML = `<div class="alert alert-error">Error: ${errorMsg}</div>`;
+            }
+        }
+
+        // View submission
+        async function viewSubmission(id) {
+            console.log('👁️ viewSubmission() called with ID:', id);
+            const result = await apiCall(`/submissions/${id}`);
+            console.log('viewSubmission - API Result:', result);
+            if (result.success && result.object) {
+                const submission = result.object;
+                console.log('Submission Object:', submission);
+                alert(`Submission Details:\n\nID: ${submission.id}\nForm ID: ${submission.formId}\nSubmitted: ${new Date(submission.submittedAt).toLocaleString()}\n\nCheck console for full details.`);
+                console.log('Submission Details:', submission);
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('viewSubmission - Error:', errorMsg);
+                alert('Error loading submission: ' + errorMsg);
+            }
+        }
+
+        // Edit submission
+        async function editSubmission(id) {
+            console.log('✏️ editSubmission() called with ID:', id);
+            const result = await apiCall(`/submissions/${id}`);
+            console.log('editSubmission - API Result:', result);
+            if (result.success && result.object) {
+                const submission = result.object;
+                console.log('Submission Object:', submission);
+                const newValues = prompt('Enter new values as JSON array (e.g., [{"fieldName":"name","value":"John"}])');
+                if (newValues) {
+                    try {
+                        const values = JSON.parse(newValues);
+                        console.log('Updating submission with values:', values);
+                        const updateResult = await apiCall(`/submissions/${id}`, 'PUT', { values });
+                        console.log('editSubmission - Update Result:', updateResult);
+                        if (updateResult.success) {
+                            console.log('Submission updated successfully');
+                            showAlert('submissionsList', updateResult.data?.message || updateResult.data?.Message || 'Submission updated successfully', 'success');
+                            loadSubmissions();
+                        } else {
+                            const errorMsg = updateResult.data?.message || updateResult.data?.Message || updateResult.data?.exMessage || updateResult.data?.ExMessage || updateResult.error || 'Unknown error';
+                            console.error('editSubmission - Error:', errorMsg);
+                            showAlert('submissionsList', 'Error: ' + errorMsg, 'error');
+                        }
+                    } catch (e) {
+                        console.error('editSubmission - JSON Parse Error:', e);
+                        alert('Invalid JSON format');
+                    }
+                }
+            } else {
+                console.error('editSubmission - Failed to load submission');
+            }
+        }
+
+        // Delete submission
+        async function deleteSubmission(id) {
+            console.log('🗑️ deleteSubmission() called with ID:', id);
+            if (!confirm('Are you sure you want to delete this submission?')) return;
+            const result = await apiCall(`/submissions/${id}`, 'DELETE');
+            console.log('deleteSubmission - API Result:', result);
+            if (result.success) {
+                console.log('Submission deleted successfully');
+                showAlert('submissionsList', result.data?.message || result.data?.Message || 'Submission deleted successfully', 'success');
+                loadSubmissions();
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('deleteSubmission - Error:', errorMsg);
+                showAlert('submissionsList', 'Error: ' + errorMsg, 'error');
+            }
+        }
+
+        // Load form fields
+        async function loadFormFields() {
+            console.log('📋 loadFormFields() called');
+            const formId = document.getElementById('fieldsFormId').value;
+            console.log('Form ID for fields:', formId);
+            if (!formId) {
+                document.getElementById('fieldsList').innerHTML = '<div class="alert alert-info">Please select a form</div>';
+                currentFormData = null;
+                return;
+            }
+
+            const result = await apiCall(`/${formId}`);
+            console.log('loadFormFields - API Result:', result);
+            if (result.success && result.object) {
+                const form = result.object;
+                currentFormData = form; // Store form data for editing
+                console.log('Form Object:', form);
+                console.log('Form Fields:', form.fields);
+                let html = `
+                    <div style="margin-bottom: 20px;">
+                        <h3>Form: ${form.title}</h3>
+                        <button class="btn btn-primary" onclick="addNewField()" style="margin-top: 10px;">+ Add New Field</button>
+                    </div>
+                    <div id="fieldsAlert"></div>
+                `;
+                
+                if (form.fields && form.fields.length > 0) {
+                    form.fields.forEach(field => {
+                        html += `
+                            <div class="field-item" data-field-id="${field.id}">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <h4>${field.label} <span class="badge badge-primary">${getFieldTypeName(field.fieldType)}</span></h4>
+                                    <div>
+                                        <button class="btn btn-warning" onclick="editFormField('${field.id}')">Edit Field</button>
+                                        <button class="btn btn-danger" onclick="deleteFormField('${field.id}')">Delete Field</button>
+                                    </div>
+                                </div>
+                                <p><strong>Field Name:</strong> ${field.fieldName}</p>
+                                <p><strong>Required:</strong> ${field.isRequired ? 'Yes' : 'No'}</p>
+                                <p><strong>Order:</strong> ${field.order}</p>
+                                ${field.optionsJson ? `<p><strong>Options:</strong> ${field.optionsJson}</p>` : ''}
+                                <div style="margin-top: 10px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <strong>Validation Rules:</strong>
+                                        <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="addValidationRuleToField('${field.id}')">+ Add Rule</button>
+                                    </div>
+                                    ${field.validationRules && field.validationRules.length > 0 ? `
+                                        ${field.validationRules.map(rule => `
+                                            <div class="rule-item" style="margin-top: 8px;" data-rule-id="${rule.id}">
+                                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                    <span><strong>${getRuleTypeName(rule.ruleType)}</strong>: ${rule.value || 'N/A'}</span>
+                                                    <div>
+                                                        <button class="btn btn-warning" style="padding: 5px 10px; font-size: 12px; margin-right: 5px;" onclick="editValidationRule('${rule.id}', '${field.id}')">Edit</button>
+                                                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteValidationRule('${rule.id}')">Delete</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    ` : '<p style="color: #999; font-style: italic;">No validation rules</p>'}
+                                </div>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html += '<div class="empty-state">No fields found</div>';
+                }
+                
+                document.getElementById('fieldsList').innerHTML = html;
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || 'Error loading form';
+                console.error('loadFormFields - Error:', errorMsg);
+                document.getElementById('fieldsList').innerHTML = `<div class="alert alert-error">Error: ${errorMsg}</div>`;
+                currentFormData = null;
+            }
+        }
+
+        // Delete form field
+        async function deleteFormField(id) {
+            console.log('🗑️ deleteFormField() called with ID:', id);
+            if (!confirm('Are you sure you want to delete this field?')) return;
+            const result = await apiCall(`/fields/${id}`, 'DELETE');
+            console.log('deleteFormField - API Result:', result);
+            if (result.success) {
+                console.log('Field deleted successfully');
+                showAlert('fieldsAlert', result.data?.message || result.data?.Message || 'Field deleted successfully', 'success');
+                loadFormFields();
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('deleteFormField - Error:', errorMsg);
+                showAlert('fieldsAlert', 'Error: ' + errorMsg, 'error');
+            }
+        }
+
+        // Delete validation rule
+        async function deleteValidationRule(id) {
+            console.log('🗑️ deleteValidationRule() called with ID:', id);
+            if (!confirm('Are you sure you want to delete this validation rule?')) return;
+            const result = await apiCall(`/validation-rules/${id}`, 'DELETE');
+            console.log('deleteValidationRule - API Result:', result);
+            if (result.success) {
+                console.log('Validation rule deleted successfully');
+                showAlert('fieldsAlert', result.data?.message || result.data?.Message || 'Validation rule deleted successfully', 'success');
+                loadFormFields();
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('deleteValidationRule - Error:', errorMsg);
+                showAlert('fieldsAlert', 'Error: ' + errorMsg, 'error');
+            }
+        }
+
+        // Edit form field
+        function editFormField(fieldId) {
+            console.log('✏️ editFormField() called with ID:', fieldId);
+            if (!currentFormData || !currentFormData.fields) {
+                alert('Form data not loaded. Please reload the form.');
+                return;
+            }
+
+            const field = currentFormData.fields.find(f => f.id === fieldId);
+            if (!field) {
+                alert('Field not found');
+                return;
+            }
+
+            document.getElementById('editFieldId').value = field.id;
+            document.getElementById('editFieldLabel').value = field.label;
+            document.getElementById('editFieldName').value = field.fieldName;
+            document.getElementById('editFieldType').value = field.fieldType;
+            document.getElementById('editFieldRequired').checked = field.isRequired;
+            document.getElementById('editFieldOrder').value = field.order;
+            document.getElementById('editFieldOptions').value = field.optionsJson || '';
+            document.getElementById('editFieldModalTitle').textContent = 'Edit Field';
+            document.getElementById('editFieldAlert').innerHTML = '';
+            document.getElementById('editFieldModal').style.display = 'block';
+        }
+
+        // Add new field
+        function addNewField() {
+            console.log('➕ addNewField() called');
+            if (!currentFormData) {
+                alert('Please select a form first');
+                return;
+            }
+
+            document.getElementById('editFieldId').value = '';
+            document.getElementById('editFieldLabel').value = '';
+            document.getElementById('editFieldName').value = '';
+            document.getElementById('editFieldType').value = '1';
+            document.getElementById('editFieldRequired').checked = false;
+            document.getElementById('editFieldOrder').value = (currentFormData.fields?.length || 0) + 1;
+            document.getElementById('editFieldOptions').value = '';
+            document.getElementById('editFieldModalTitle').textContent = 'Add New Field';
+            document.getElementById('editFieldAlert').innerHTML = '';
+            document.getElementById('editFieldModal').style.display = 'block';
+        }
+
+        // Close edit field modal
+        function closeEditFieldModal() {
+            document.getElementById('editFieldModal').style.display = 'none';
+            document.getElementById('editFieldForm').reset();
+            document.getElementById('editFieldAlert').innerHTML = '';
+        }
+
+        // Save field changes
+        document.getElementById('editFieldForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentFormData) {
+                showAlert('editFieldAlert', 'Form data not loaded', 'error');
+                return;
+            }
+
+            const fieldId = document.getElementById('editFieldId').value;
+            const isNewField = !fieldId;
+
+            const updatedField = {
+                id: fieldId || null,
+                label: document.getElementById('editFieldLabel').value,
+                fieldName: document.getElementById('editFieldName').value,
+                fieldType: parseInt(document.getElementById('editFieldType').value),
+                isRequired: document.getElementById('editFieldRequired').checked,
+                order: parseInt(document.getElementById('editFieldOrder').value) || 0,
+                optionsJson: document.getElementById('editFieldOptions').value || null,
+                validationRules: []
+            };
+
+            // Preserve existing validation rules if editing existing field
+            if (!isNewField) {
+                const existingField = currentFormData.fields.find(f => f.id === fieldId);
+                if (existingField && existingField.validationRules) {
+                    updatedField.validationRules = existingField.validationRules.map(rule => ({
+                        id: rule.id,
+                        ruleType: rule.ruleType,
+                        value: rule.value
+                    }));
+                }
+            }
+
+            // Update currentFormData
+            if (isNewField) {
+                if (!currentFormData.fields) currentFormData.fields = [];
+                currentFormData.fields.push(updatedField);
+            } else {
+                const fieldIndex = currentFormData.fields.findIndex(f => f.id === fieldId);
+                if (fieldIndex !== -1) {
+                    currentFormData.fields[fieldIndex] = { ...currentFormData.fields[fieldIndex], ...updatedField };
+                }
+            }
+
+            await saveFormFields();
+        });
+
+        // Edit validation rule
+        function editValidationRule(ruleId, fieldId) {
+            console.log('✏️ editValidationRule() called with ID:', ruleId, 'Field ID:', fieldId);
+            if (!currentFormData || !currentFormData.fields) {
+                alert('Form data not loaded. Please reload the form.');
+                return;
+            }
+
+            const field = currentFormData.fields.find(f => f.id === fieldId);
+            if (!field || !field.validationRules) {
+                alert('Field or validation rule not found');
+                return;
+            }
+
+            const rule = field.validationRules.find(r => r.id === ruleId);
+            if (!rule) {
+                alert('Validation rule not found');
+                return;
+            }
+
+            document.getElementById('editRuleId').value = rule.id;
+            document.getElementById('editRuleFieldId').value = fieldId;
+            document.getElementById('editRuleType').value = rule.ruleType;
+            document.getElementById('editRuleValue').value = rule.value || '';
+            document.getElementById('editRuleModalTitle').textContent = 'Edit Validation Rule';
+            document.getElementById('editRuleAlert').innerHTML = '';
+            document.getElementById('editRuleModal').style.display = 'block';
+        }
+
+        // Add validation rule to field
+        function addValidationRuleToField(fieldId) {
+            console.log('➕ addValidationRuleToField() called for Field ID:', fieldId);
+            if (!currentFormData || !currentFormData.fields) {
+                alert('Form data not loaded. Please reload the form.');
+                return;
+            }
+
+            const field = currentFormData.fields.find(f => f.id === fieldId);
+            if (!field) {
+                alert('Field not found');
+                return;
+            }
+
+            document.getElementById('editRuleId').value = '';
+            document.getElementById('editRuleFieldId').value = fieldId;
+            document.getElementById('editRuleType').value = '1';
+            document.getElementById('editRuleValue').value = '';
+            document.getElementById('editRuleModalTitle').textContent = 'Add Validation Rule';
+            document.getElementById('editRuleAlert').innerHTML = '';
+            document.getElementById('editRuleModal').style.display = 'block';
+        }
+
+        // Close edit rule modal
+        function closeEditRuleModal() {
+            document.getElementById('editRuleModal').style.display = 'none';
+            document.getElementById('editRuleForm').reset();
+            document.getElementById('editRuleAlert').innerHTML = '';
+        }
+
+        // Save validation rule changes
+        document.getElementById('editRuleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!currentFormData) {
+                showAlert('editRuleAlert', 'Form data not loaded', 'error');
+                return;
+            }
+
+            const ruleId = document.getElementById('editRuleId').value;
+            const fieldId = document.getElementById('editRuleFieldId').value;
+            const isNewRule = !ruleId;
+
+            const updatedRule = {
+                id: ruleId || null,
+                ruleType: parseInt(document.getElementById('editRuleType').value),
+                value: document.getElementById('editRuleValue').value || null
+            };
+
+            // Find field and update/add rule
+            const field = currentFormData.fields.find(f => f.id === fieldId);
+            if (!field) {
+                showAlert('editRuleAlert', 'Field not found', 'error');
+                return;
+            }
+
+            if (!field.validationRules) field.validationRules = [];
+
+            if (isNewRule) {
+                field.validationRules.push(updatedRule);
+            } else {
+                const ruleIndex = field.validationRules.findIndex(r => r.id === ruleId);
+                if (ruleIndex !== -1) {
+                    field.validationRules[ruleIndex] = updatedRule;
+                } else {
+                    showAlert('editRuleAlert', 'Validation rule not found', 'error');
+                    return;
+                }
+            }
+
+            await saveFormFields();
+        });
+
+        // Save form fields using UpdateForm endpoint
+        async function saveFormFields() {
+            console.log('💾 saveFormFields() called');
+            if (!currentFormData) {
+                console.error('No form data to save');
+                return;
+            }
+
+            const formId = currentFormData.id;
+            const updateDto = {
+                title: currentFormData.title,
+                description: currentFormData.description,
+                category: currentFormData.category,
+                fields: currentFormData.fields.map(field => ({
+                    id: field.id,
+                    label: field.label,
+                    fieldName: field.fieldName,
+                    fieldType: field.fieldType,
+                    isRequired: field.isRequired,
+                    order: field.order,
+                    optionsJson: field.optionsJson || null,
+                    validationRules: (field.validationRules || []).map(rule => ({
+                        id: rule.id,
+                        ruleType: rule.ruleType,
+                        value: rule.value || null
+                    }))
+                }))
+            };
+
+            console.log('Updating form with data:', updateDto);
+            const result = await apiCall(`/${formId}`, 'PUT', updateDto);
+            console.log('saveFormFields - API Result:', result);
+
+            if (result.success) {
+                console.log('Form fields saved successfully');
+                showAlert('fieldsAlert', result.data?.message || result.data?.Message || 'Changes saved successfully!', 'success');
+                closeEditFieldModal();
+                closeEditRuleModal();
+                loadFormFields(); // Reload to get updated data
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('saveFormFields - Error:', errorMsg);
+                showAlert('editFieldAlert', 'Error: ' + errorMsg, 'error');
+                showAlert('editRuleAlert', 'Error: ' + errorMsg, 'error');
+            }
+        }
+
+        // Helper functions
+        function getCategoryName(category) {
+            const categories = {
+                1: 'General',
+                2: 'Administrative',
+                3: 'ProductIdentification',
+                4: 'Recruitment',
+                5: 'Research'
+            };
+            return categories[category] || 'Unknown';
+        }
+
+        function getFieldTypeName(type) {
+            const types = {
+                1: 'Text',
+                2: 'Number',
+                3: 'TextArea',
+                4: 'Select',
+                5: 'Radio',
+                6: 'Checkbox',
+                7: 'File',
+                8: 'Date'
+            };
+            return types[type] || 'Unknown';
+        }
+
+        function getRuleTypeName(type) {
+            const types = {
+                1: 'MinLength',
+                2: 'MaxLength',
+                3: 'RegexPattern',
+                4: 'MinValue',
+                5: 'MaxValue',
+                6: 'AllowedExtensions',
+                7: 'MaxFileSizeMb'
+            };
+            return types[type] || 'Unknown';
+        }
+
+        // Initialize
+        window.onload = () => {
+            console.log('🚀 Forms Manager Initialized');
+            console.log('API Base URL:', API_BASE());
+            updateLoginStatus();
+            loadForms();
+        };
+        
+        // Add field filter
+        function addFieldFilter() {
+            fieldFilterCounter++;
+            const container = document.createElement('div');
+            container.className = 'field-filter-container';
+            container.style.border = '2px solid #e9ecef';
+            container.style.borderRadius = '8px';
+            container.style.padding = '15px';
+            container.style.marginBottom = '10px';
+            container.style.background = '#f8f9fa';
+            container.innerHTML = `
+                <div style="display: flex; gap: 10px; align-items: flex-end;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Field Name *</label>
+                        <input type="text" class="filter-field-name" placeholder="e.g., email, name, phone" required>
+                    </div>
+                    <div class="form-group" style="flex: 2;">
+                        <label>Field Value *</label>
+                        <input type="text" class="filter-field-value" placeholder="Value to search for" required>
+                    </div>
+                    <button type="button" class="btn btn-danger" onclick="this.closest('.field-filter-container').remove()">Remove</button>
+                </div>
+            `;
+            document.getElementById('fieldFiltersContainer').appendChild(container);
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('filterFullTextSearch').value = '';
+            document.getElementById('filterStartDate').value = '';
+            document.getElementById('filterEndDate').value = '';
+            document.getElementById('filterSkip').value = '0';
+            document.getElementById('filterTake').value = '10';
+            document.getElementById('filterOrderBy').value = '';
+            document.getElementById('filterOrderByDescending').value = 'true';
+            document.getElementById('fieldFiltersContainer').innerHTML = '<p style="color: #666; margin-bottom: 10px;">Add field filters to search by specific form field values. Each filter searches in submission values.</p>';
+            document.getElementById('filteredFormsList').innerHTML = '';
+            fieldFilterCounter = 0;
+        }
+
+        // Filter forms
+        async function filterForms() {
+            console.log('🔍 filterForms() called');
+            
+            const container = document.getElementById('filteredFormsList');
+            container.innerHTML = '<div class="loading">Filtering forms...</div>';
+
+            const fullTextSearch = document.getElementById('filterFullTextSearch').value.trim() || null;
+            const startDate = document.getElementById('filterStartDate').value || null;
+            const endDate = document.getElementById('filterEndDate').value || null;
+            const skip = parseInt(document.getElementById('filterSkip').value) || 0;
+            const take = parseInt(document.getElementById('filterTake').value) || 10;
+            const orderBy = document.getElementById('filterOrderBy').value || null;
+            const orderByDescending = document.getElementById('filterOrderByDescending').value === 'true';
+
+            const fieldFilters = {};
+            const fieldFilterContainers = document.querySelectorAll('.field-filter-container');
+            let hasValidFieldFilter = false;
+
+            fieldFilterContainers.forEach(container => {
+                const fieldName = container.querySelector('.filter-field-name').value.trim();
+                const fieldValue = container.querySelector('.filter-field-value').value.trim();
+                
+                if (fieldName && fieldValue) {
+                    fieldFilters[fieldName] = fieldValue;
+                    hasValidFieldFilter = true;
+                }
+            });
+
+            const filterDto = {
+                fullTextSearch: fullTextSearch,
+                fieldFilters: hasValidFieldFilter ? fieldFilters : null,
+                skip: skip,
+                take: take,
+                orderBy: orderBy,
+                orderByDescending: orderByDescending,
+                startDate: startDate ? new Date(startDate).toISOString() : null,
+                endDate: endDate ? new Date(endDate + 'T23:59:59').toISOString() : null
+            };
+
+            console.log('Filter DTO:', filterDto);
+
+            const result = await apiCall('/filter', 'POST', filterDto);
+            console.log('filterForms - API Result:', result);
+            
+            if (result.success) {
+                const forms = result.list || result.data?.list || [];
+                const totalCount = result.data?.totalCount || forms.length;
+                
+                console.log('Filtered Forms Array:', forms);
+                console.log('Total Count:', totalCount);
+
+                if (forms.length === 0) {
+                    container.innerHTML = '<div class="empty-state">No forms found matching the filter criteria</div>';
+                    return;
+                }
+
+                let html = `<div style="margin-bottom: 15px; padding: 10px; background: #d1ecf1; border-radius: 8px; color: #0c5460;">
+                    <strong>Found ${forms.length} form(s)</strong>${totalCount !== forms.length ? ` (Total: ${totalCount})` : ''}
+                </div>`;
+
+                html += forms.map(form => {
+                    return `
+                    <div class="card">
+                        <div class="card-header">
+                            <span>${form.title}</span>
+                            <div>
+                                <button class="btn btn-warning" onclick="editForm('${form.id}')">Edit</button>
+                                <button class="btn btn-danger" onclick="deleteForm('${form.id}')">Delete</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>ID:</strong> ${form.id}</p>
+                            <p><strong>Description:</strong> ${form.description || 'N/A'}</p>
+                            <p><strong>Category:</strong> ${getCategoryName(form.category)}</p>
+                            <p><strong>Fields:</strong> ${form.fields?.length || 0}</p>
+                            <p><strong>Created:</strong> ${new Date(form.createDate).toLocaleString()}</p>
+                            ${form.modifyDate ? `<p><strong>Modified:</strong> ${new Date(form.modifyDate).toLocaleString()}</p>` : ''}
+                            <button class="btn btn-primary" onclick="viewForm('${form.id}')">View Details</button>
+                        </div>
+                    </div>
+                `;
+                }).join('');
+
+                container.innerHTML = html;
+                console.log('Filtered forms rendered successfully');
+            } else {
+                const errorMsg = result.data?.message || result.data?.Message || result.data?.exMessage || result.data?.ExMessage || result.error || 'Unknown error';
+                console.error('filterForms - Error:', errorMsg);
+                container.innerHTML = `<div class="alert alert-error">Error: ${errorMsg}</div>`;
+            }
+        }
+
+        // Log API base URL changes
+        document.getElementById('apiBaseUrl').addEventListener('change', function() {
+            console.log('API Base URL changed to:', this.value);
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const loginModal = document.getElementById('loginModal');
+            const editFieldModal = document.getElementById('editFieldModal');
+            const editRuleModal = document.getElementById('editRuleModal');
+            
+            if (event.target === loginModal) {
+                closeLoginModal();
+            }
+            if (event.target === editFieldModal) {
+                closeEditFieldModal();
+            }
+            if (event.target === editRuleModal) {
+                closeEditRuleModal();
+            }
+        };
+    </script>
+</body>
+</html>
+
