@@ -2,6 +2,7 @@ using Carter;
 using Landing.Api;
 using Landing.Api.Configurations.ServiceRegisters;
 using Landing.Api.Endpoint.Middlewares;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Serilog;
 
@@ -14,6 +15,13 @@ public static class AppConfiguration
     public static void ConfigureApplication(this WebApplication app)
     {
         Log.Information("Starting Maskan.landing API application...");
+
+        // Apply pending EF Core migrations on startup (e.g. PostgreSQL)
+        using (var scope = app.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<Landing.Infrastructure.Data.Context.LandingContext>();
+            db.Database.Migrate();
+        }
 
         app.Lifetime.ApplicationStopped.Register(Log.CloseAndFlush);
 

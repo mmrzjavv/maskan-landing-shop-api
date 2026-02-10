@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Landing.Domain.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -98,3 +98,59 @@ public class AuthorizeAdministrativeAttribute : AuthorizeRolesAttribute
     {
     }
 }
+
+#region Shopping module
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeShoppingAdminAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeShoppingAdminAttribute() : base(UserRole.ShoppingAdmin, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeShoppingManagementAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeShoppingManagementAttribute() : base(UserRole.ShoppingAdmin, UserRole.ShoppingManager, UserRole.ShoppingEditor, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeShoppingViewerAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeShoppingViewerAttribute() : base(UserRole.ShoppingViewer, UserRole.ShoppingEditor, UserRole.ShoppingManager, UserRole.ShoppingAdmin, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+#endregion
+
+#region Appointment module
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeAppointmentAdminAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeAppointmentAdminAttribute() : base(UserRole.AppointmentAdmin, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeAppointmentManagementAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeAppointmentManagementAttribute() : base(UserRole.AppointmentAdmin, UserRole.AppointmentManager, UserRole.AppointmentEditor, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class AuthorizeAppointmentViewerAttribute : AuthorizeRolesAttribute
+{
+    public AuthorizeAppointmentViewerAttribute() : base(UserRole.AppointmentViewer, UserRole.AppointmentEditor, UserRole.AppointmentManager, UserRole.AppointmentAdmin, UserRole.SystemAdministrator)
+    {
+    }
+}
+
+#endregion

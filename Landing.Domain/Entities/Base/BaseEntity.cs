@@ -9,9 +9,9 @@ namespace Landing.Domain.Entities.Base
             get => _id;
             set => _id = value == Guid.Empty ? Guid.NewGuid() : value;
         }
-        [Column(TypeName = "datetime2")]
+        // [Column(TypeName = "datetime2")]
         public DateTime CreateDate { get; set; }
-        [Column(TypeName = "datetime2")]
+        // [Column(TypeName = "datetime2")]
         public DateTime? ModifyDate { get; set; }
         public BaseEntity()
         {

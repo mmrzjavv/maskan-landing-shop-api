@@ -18,7 +18,7 @@ public class AdminShopEndpoints : ICarterModule
 {
     public void AddRoutes(IEndpointRouteBuilder app)
     {
-        var admin = app.MapGroup("/api/v1/admin").WithTags("Admin Shop").RequireAuthorization("SystemAdministratorPolicy");
+        var admin = app.MapGroup("/api/v1/admin").WithTags("Admin Shop").RequireAuthorization("ShoppingManagementPolicy");
 
         Products(admin);
         Categories(admin);

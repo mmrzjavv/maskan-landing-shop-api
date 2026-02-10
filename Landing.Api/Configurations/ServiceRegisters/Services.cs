@@ -219,6 +219,22 @@ public static class Services
 
             options.AddPolicy("AdministrativePolicy", policy =>
                 policy.RequireRole(UserRole.HumanResources.ToString(), UserRole.SystemAdministrator.ToString()));
+
+            // Shopping module (panel access when tenant has Shopping)
+            options.AddPolicy("ShoppingAdminPolicy", policy =>
+                policy.RequireRole(UserRole.ShoppingAdmin.ToString(), UserRole.SystemAdministrator.ToString()));
+            options.AddPolicy("ShoppingManagementPolicy", policy =>
+                policy.RequireRole(UserRole.ShoppingAdmin.ToString(), UserRole.ShoppingManager.ToString(), UserRole.ShoppingEditor.ToString(), UserRole.SystemAdministrator.ToString()));
+            options.AddPolicy("ShoppingViewerPolicy", policy =>
+                policy.RequireRole(UserRole.ShoppingViewer.ToString(), UserRole.ShoppingEditor.ToString(), UserRole.ShoppingManager.ToString(), UserRole.ShoppingAdmin.ToString(), UserRole.SystemAdministrator.ToString()));
+
+            // Appointment module (panel access when tenant has Appointment)
+            options.AddPolicy("AppointmentAdminPolicy", policy =>
+                policy.RequireRole(UserRole.AppointmentAdmin.ToString(), UserRole.SystemAdministrator.ToString()));
+            options.AddPolicy("AppointmentManagementPolicy", policy =>
+                policy.RequireRole(UserRole.AppointmentAdmin.ToString(), UserRole.AppointmentManager.ToString(), UserRole.AppointmentEditor.ToString(), UserRole.SystemAdministrator.ToString()));
+            options.AddPolicy("AppointmentViewerPolicy", policy =>
+                policy.RequireRole(UserRole.AppointmentViewer.ToString(), UserRole.AppointmentEditor.ToString(), UserRole.AppointmentManager.ToString(), UserRole.AppointmentAdmin.ToString(), UserRole.SystemAdministrator.ToString()));
         });
 
         return builder.Services;
@@ -236,7 +252,8 @@ public static class Services
             }
 
             builder.Services.AddDbContext<LandingContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
+                    .ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning)));
             builder.Services.AddScoped<IUnitOfWork, UnitOfWorkRepository>();
             builder.Services.AddScoped<IGenericSearchService, GenericSearchService>();
             builder.Services.AddScoped<IFormFilterService, FormFilterService>();
