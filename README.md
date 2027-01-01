@@ -1,132 +1,110 @@
-# Maskan.landing Backend API
+# Maskan Landing & Shop API
 
-A comprehensive ASP.NET Core 9.0 Web API for Maskan Landing page management system, built with Clean Architecture principles.
+An **ASP.NET Core (.NET 10)** backend for a landing page and **online shop**, built with Clean Architecture. It serves the shop (products, checkout, orders, payments, discounts) and the site content (jobs, magazine, FAQ, guides, forms, reviews, contact requests), with OTP authentication, SMS and MinIO file storage.
 
-## 🏗️ Architecture
+## Features
 
-- **Landing.Api** - Web API layer with Carter endpoints
-- **Landing.Application** - Business logic and use cases
-- **Landing.Domain** - Core entities and domain logic
-- **Landing.Infrastructure** - Data access and external services
-- **Landing.Test** - Unit and integration tests
+### Shop
+- Products, categories and custom product fields.
+- Checkout, orders, invoices, payments and payment methods.
+- Discount codes and campaigns.
+- Shop reports and bulk SMS.
+- Admin shop endpoints protected by the `ShoppingManagementPolicy` authorization policy.
 
-## 🚀 Quick Start
+### Landing page and content
+- Jobs, job sections and job requests.
+- Magazine articles, guides, FAQ and FAQ types.
+- Form builder, reviews, multimedia and social network links.
+- Contact requests.
 
-### Prerequisites
-- .NET 9.0 SDK
-- PostgreSQL database
-- MinIO (for file storage)
+### Platform
+- OTP authentication and JWT bearer tokens with role-based authorization.
+- SMS and email services.
+- File storage with MinIO.
+- PostgreSQL with EF Core, migrations applied on startup.
+- Structured logging with Serilog, health checks, Swagger, Scalar and ReDoc.
+- Docker support.
 
-### Running the Application
+## Architecture
+
+```mermaid
+graph TD
+    Client[Landing page / shop frontend] --> Api[Landing.Api<br/>Carter endpoints, middleware]
+    Api --> Application[Landing.Application<br/>feature services, validators]
+    Application --> Domain[Landing.Domain<br/>entities, enums]
+    Application --> Infrastructure[Landing.Infrastructure<br/>EF Core, identity, external services]
+    Infrastructure --> PG[(PostgreSQL)]
+    Infrastructure --> MinIO[(MinIO)]
+    Infrastructure --> SMS[SMS / Email providers]
+```
+
+## Tech stack
+
+| Area | Technology |
+|------|------------|
+| Runtime | .NET 10, ASP.NET Core |
+| Endpoints | Carter |
+| ORM | Entity Framework Core |
+| Database | PostgreSQL |
+| Storage | MinIO |
+| Auth | JWT bearer, OTP |
+| Logging | Serilog |
+| API docs | Swagger, Scalar, ReDoc |
+| Tests | xUnit |
+| Containers | Docker |
+
+## Getting started
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd landing-backend
-
-# Restore dependencies
+git clone https://github.com/mmrzjavv/maskan-landing-shop-api.git
+cd maskan-landing-shop-api
 dotnet restore
+```
 
-# Update database
-dotnet ef database update --project Landing.Infrastructure --startup-project Landing.Api
+Configure the PostgreSQL connection string and the MinIO, SMS, email and JWT settings in `Landing.Api/appsettings.json`, user secrets or environment variables. Do not commit real secrets.
 
-# Run the application
+```bash
 dotnet run --project Landing.Api
 ```
 
-**Access Points:**
-- API: `https://localhost:7004` | `http://localhost:5003`
-- Swagger UI: `https://localhost:7004/swagger`
-- API Documentation: `https://localhost:7004/scalar/v1`
-- Health Check: `https://localhost:7004/health`
+- Swagger UI: `/swagger`
+- Scalar: `/scalar/v1`
+- ReDoc: `/docs`
 
-## 📋 Features
-
-### Core Modules
-- **Jobs Management** - Job postings, sections, and applications
-- **Contact System** - Contact requests and inquiries
-- **Content Management** - FAQs, guides, magazines, reviews
-- **User Management** - Authentication and role-based authorization
-- **Media Management** - File uploads and multimedia content
-- **Social Networks** - Social media integration
-- **Reports** - Analytics and reporting
-
-### Key Features
-- 🔐 JWT Authentication with role-based authorization
-- 📊 Comprehensive health checks and monitoring
-- 📝 Structured logging with Serilog
-- 🗄️ Multi-database support (PostgreSQL, SQL Server, MySQL)
-- 📁 MinIO integration for file storage
-- 🔍 Advanced search and filtering
-- 📄 API versioning and documentation
-- 🐳 Docker containerization
-- ✅ Comprehensive test coverage
-
-## 🛠️ Technology Stack
-
-- **Framework:** ASP.NET Core 9.0
-- **Database:** PostgreSQL (primary), SQL Server, MySQL support
-- **ORM:** Entity Framework Core 9.0
-- **Authentication:** JWT Bearer tokens
-- **Logging:** Serilog with multiple sinks
-- **File Storage:** MinIO
-- **API Documentation:** Swagger/OpenAPI, Scalar, ReDoc
-- **Testing:** xUnit
-- **Containerization:** Docker
-- **Architecture:** Clean Architecture with CQRS
-
-## 🔧 Configuration
-
-Update `appsettings.json` with your configuration:
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "your-database-connection-string"
-  },
-  "JwtKey": "your-jwt-secret-key",
-  "LiaraStorage": {
-    "EndpointUrl": "your-storage-endpoint",
-    "BucketName": "your-bucket-name",
-    "AccessKey": "your-access-key",
-    "SecretKey": "your-secret-key"
-  }
-}
-```
-
-## 🐳 Docker
+### Docker
 
 ```bash
-# Build and run with Docker
-docker build -t maskan-landing .
-docker run -p 8080:8080 maskan-landing
+docker build -t maskan-landing-shop-api -f Landing.Api/Dockerfile .
+docker run -p 8080:8080 maskan-landing-shop-api
 ```
 
-## 🧪 Testing
+## API areas
+
+| Route prefix | Area |
+|--------------|------|
+| `/api/v1/auth` | OTP authentication |
+| `/api/v1/shop` | Public shop endpoints |
+| `/api/v1/admin` | Shop administration |
+| `/api/v1/users` | User management |
+| `/api/v1/jobs`, `/api/v1/job-sections`, `/api/v1/job-requests` | Jobs |
+| `/api/v1/magazines`, `/api/v1/guide`, `/api/v1/faq`, `/api/v1/faq-types` | Content |
+| `/api/v1/forms`, `/api/v1/review`, `/api/v1/multi-media`, `/api/v1/social-networks` | Forms, reviews, media |
+| `/api/v1/contact-requests` | Contact requests |
+| `/api/v1/report` | Reports |
+
+## Testing
 
 ```bash
-# Run all tests
 dotnet test
-
-# Run specific test project
-dotnet test Landing.Test
 ```
 
-## 📚 API Documentation
+## Project structure
 
-- **Swagger UI:** `/swagger`
-- **Scalar Documentation:** `/scalar/v1`
-- **ReDoc:** `/docs`
-- **Health Check UI:** `/healthcheck-ui`
-
-## 🔐 Authentication
-
-The API uses JWT Bearer token authentication. Include the token in the Authorization header:
-
+```text
+AllInOne.sln
+Landing.Api/             endpoints, middleware, configuration, Dockerfile
+Landing.Application/     feature services (Shop, Jobs, FAQ, Forms, ...)
+Landing.Domain/          entities and enums
+Landing.Infrastructure/  EF Core, migrations, identity, external services
+Landing.Test/            unit and integration tests
 ```
-Authorization: Bearer <your-jwt-token>
-```
-
-## 📝 License
-
-This project is licensed under the Maskan License.
